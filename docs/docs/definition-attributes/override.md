@@ -5,7 +5,7 @@ already exists.
 
 This is helpful when you only want to obtain user input once per terminal session.
 
-By default `override` is `True`, meaning Env Alias will override any existing environment value.
+By default `override` is `true` (YAML booleans `true`/`false` and `yes`/`no` are accepted), meaning Env Alias will overwrite any existing environment value from the calling shell or an earlier definition in the same run.
 
 ### Example - override
 

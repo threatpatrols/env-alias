@@ -223,13 +223,12 @@ Note: `--debug` output can contain secret material — treat it as sensitive.
 
 * **Aliases not defined?** You must `source` (or `eval`) the output — a bare command only prints it.
 * **`Empty or malformed definitions root 'env-alias'`** — your file's `env-alias:` key is empty/null. Add entries.
-* **`keepassxc-cli` / `ansible-vault` not found** — install the respective binary and add it to `PATH`.
+* **`keepassxc-cli` / `ansible-vault` / `sops` not found** — install the respective binary and add it to `PATH`.
 * See [Troubleshooting](https://threatpatrols.github.io/env-alias/troubleshooting/) for more.
 
 ## Security
 
-**The `exec` attribute runs arbitrary shell commands (`shell=True`).** A malicious definition file can run any
-command on your machine. Only use definition files you wrote or audited. See
+**String `exec` definitions run arbitrary shell commands (`shell=True`).** Prefer argv-list `exec: ["cmd", ...]` (`shell=False`) or pass `--no-exec` to disallow `exec` completely. Only use definition files you wrote or audited. See
 [the security documentation](https://threatpatrols.github.io/env-alias/security/) for the full threat model.
 
 ## Project

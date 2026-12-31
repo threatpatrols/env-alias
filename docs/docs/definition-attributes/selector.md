@@ -10,13 +10,15 @@ bracket indices like `items[0]` and numeric string dictionary keys), for example
 * `service.ports[0].number`
 
 For keys containing literal `.`, `/`, `[`, or `]` characters, either escape them with a backslash
-(`app\.example\.com.token`) or pass a YAML list of segments (`["app.example.com", "token"]`).
+(`app\.example\.com.token`) or pass a YAML list of segments (`["app.example.com", "token"]`). Each
+element in a list-form `selector` also supports `env:VAR` replacement.
 
 INI selectors use exactly `<section>.<option>` (list form `["profile my.org", "region"]` and
 backslash escaping also work for dotted section names like `~/.aws/config`). Dotenv (`parser: dotenv`)
-selectors match the exact variable key name (e.g. `DATABASE_URL`). All structured parsers require a
-selector, and JSON, YAML, or TOML selections must resolve to a scalar (`string`, number, boolean, or
-ISO-formatted date/time), not a mapping or list.
+selectors match the exact variable key name (e.g. `DATABASE_URL`; list-form selectors must have
+length 1). List-form selectors are not supported for KeePass or plaintext sources. All structured
+parsers require a selector, and JSON, YAML, or TOML selections must resolve to a scalar (`string`,
+number, boolean, or ISO-formatted date/time), not a mapping or list.
 
 Plaintext selectors are one-based line numbers. If a plaintext selector is omitted, Env Alias returns
 line 1.

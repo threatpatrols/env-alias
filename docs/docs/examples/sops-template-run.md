@@ -3,12 +3,15 @@
 Combine `sops: true`, `template`, `default`, `optional`, `--run`, `--safe-alias`, and `--unset` for a
 clean, low-exposure production workflow.
 
+## Example — `~/.config/env-alias/env-prod.yml`
+
+[source](../definition-attributes/source.md){: .feat .f-src}
+[name](../definition-attributes/name.md){: .feat .f-name}
+[selector](../definition-attributes/selector.md){: .feat .f-selector}
 [sops](../definition-attributes/sops.md){: .feat .f-sops}
 [template](../definition-attributes/template.md){: .feat .f-template}
 [default](../definition-attributes/default.md){: .feat .f-default}
 [optional](../definition-attributes/optional.md){: .feat .f-optional}
-
-## Example — `~/.config/env-alias/env-prod.yml`
 
 ```yaml
 env-alias:

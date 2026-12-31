@@ -3,8 +3,12 @@
 Use `keepass_password` with a KeePass `.kdbx` file source. Env Alias requires `keepassxc-cli` on
 `PATH` and passes the database password to it through STDIN without invoking a shell.
 
-For KeePass sources, `selector` has the form `<entry-path>:<attribute>`. The attribute can be
-`Username`, `Password`, or another KeePass entry attribute; attribute names are case-sensitive.
+For KeePass sources, `selector` has the form `<entry-path>:<attribute>`. Standard attributes
+(`Username`, `Title`, `Password`, `URL`, `Notes`) are matched case-insensitively in batch mode,
+while custom entry attributes are case-sensitive. When two or more definitions in a file read from
+the same `.kdbx` database, Env Alias unlocks it once via `keepassxc-cli export --format xml` and
+caches live entries in memory for the run (falling back to `keepassxc-cli show` for `{REF:...}`
+references).
 
 ## Example
 

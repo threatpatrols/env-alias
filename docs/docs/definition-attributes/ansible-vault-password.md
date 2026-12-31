@@ -21,7 +21,8 @@ env-alias:
 
 The password is prompted for without echoing and is not exported to the calling shell under
 `EXAMPLE_ANSIBLE_VAULT_PASSWORD`. It remains available inside the generator long enough to decrypt the
-Vault, then `selector` chooses `EXAMPLE_VALUE` from the resulting YAML.
+Vault, then `selector` chooses `EXAMPLE_VALUE` from the resulting YAML (the default YAML parser can
+be overridden with `parser: json`, `parser: text`, or `parser: none` for non-YAML vaulted files).
 
 ## Generate an Ansible password file (full example)
 

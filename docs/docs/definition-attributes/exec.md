@@ -28,17 +28,21 @@ command's captured error output on STDERR.
     * Use the `source` attribute for HTTP(S) or local-file data when you do not need a shell command.
     * Set restrictive file permissions on definition files that contain sensitive `exec` commands.
 
-## Example
+## Examples
 
 ```yaml
 env-alias:
+  # Argv-list form (recommended — runs directly with shell=False)
   PROJECT_ROOT:
-    exec: 'git rev-parse --show-toplevel'
+    exec: ["git", "rev-parse", "--show-toplevel"]
 
+  # String form (runs via shell=True when shell expansion/pipelines are needed)
   BOOTSTRAP_CACHE:
     name: null
     exec: 'mkdir -p "$HOME/.cache/myproject"'
 ```
 
-`PROJECT_ROOT` exports the command's single-line output. `BOOTSTRAP_CACHE` runs only for its side
-effect; `name: null` discards the command's output instead of exporting a variable.
+`PROJECT_ROOT` exports the command's single-line output without invoking a shell. `BOOTSTRAP_CACHE`
+runs only for its side effect; `name: null` discards the command's output instead of exporting a
+variable. Running an `exec` definition invalidates per-run source caches so subsequent definitions
+observe any files created or modified by the command.

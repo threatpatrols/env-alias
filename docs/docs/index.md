@@ -161,6 +161,24 @@ exported so it can be reused in the current shell; run `unset MYPROJECT_KEEPASS_
 By naming your aliases with an easy-to-remember prefix such as `env-`, they group together for shell
 **tab-completion**.
 
+## CLI Reference
+
+| Flag | Purpose |
+| --- | --- |
+| `(default)` | Emit shell `alias` definition(s) for one or more definition files (use `--safe-alias` to preserve non-zero exit codes in Bash/Zsh). |
+| `--generator <file>` | Evaluate a definition file immediately and print `export` / `set -gx` commands to stdout. |
+| `--run <file>... -- <cmd>` | Inject resolved variables ephemerally into a single child command without modifying your interactive shell; returns the child's exit code. |
+| `--unset <file>...` | Emit `unset` (or Fish `set -e`) commands for all variables exported by the file(s). |
+| `--check <file>...` | Static validation of schema, selectors, variable names, local files, and external binaries (no prompts, no `exec`). Supports `--no-exec` and `--https-only`. |
+| `--list <file>...` | Inspect exported variable names and source types without evaluating secrets. |
+| `--shell <bash\|zsh\|fish>` | Target shell syntax (default `bash`; works for Zsh too). |
+| `--no-exec` | Refuse all `exec:` definitions across `--generator`, `--run`, `--check`, and emitted aliases. |
+| `--https-only` / `--block-private-ips` | Harden remote HTTP(S) source fetches against cleartext HTTP and private/loopback/metadata IPs. |
+| `--debug` | Emit verbose diagnostics to stderr (also enabled via `ENVALIAS_DEBUG=true\|yes\|enable\|on`; set `NO_COLOR=1` to disable ANSI colors). |
+| `--version` | Print installed `env-alias` version and exit. |
+
+Exit codes: `0` on success, `1` on validation/runtime error, `130` on `Ctrl-C`, or the child command's exit status under `--run`.
+
 ## What's next
 
 * [Definition attributes](definition-attributes/source.md) — every attribute explained.

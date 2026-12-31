@@ -58,7 +58,9 @@ nav = [
     ] },
   ] },
   { "PyPI" = "https://pypi.org/project/env-alias/" },
+  { "Releases" = "https://github.com/threatpatrols/env-alias/releases" },
   { "GitHub" = "https://github.com/threatpatrols" },
+  { "Threat Patrols" = "https://www.threatpatrols.com" },
 ]
 
 [project.theme]
@@ -81,6 +83,7 @@ code = "Roboto Mono"
 [[project.theme.palette]]
 scheme = "default"
 primary = "orange"
+accent = "orange"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
@@ -92,7 +95,7 @@ link = "https://pypi.org/project/env-alias/"
 
 [[project.extra.social]]
 icon = "octicons/browser-16"
-link = "https://github.com/threatpatrols"
+link = "https://www.threatpatrols.com"
 
 [project.markdown_extensions]
 abbr = {}

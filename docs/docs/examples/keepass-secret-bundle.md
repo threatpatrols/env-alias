@@ -58,5 +58,7 @@ Walkthrough:
 
     This pattern expects a small one-time setup: `${HOME}/.config/keepass.file` contains the path to
     your `.kdbx` database, and `${HOME}/.config/keepass.password` points to a file holding a KeePass
-    key or password. `keepassxc-cli` must be on `PATH`. Env Alias keeps the database locked between
-    invocations; it only reads the requested entry while the alias runs.
+    key or password. `keepassxc-cli` must be on `PATH`. When two or more definitions read from the
+    same `.kdbx` database in a single run, Env Alias unlocks it **once** via `keepassxc-cli export --format xml`
+    and caches live entries in memory for the duration of the run (excluding Recycle Bin and History),
+    keeping the database locked between invocations.

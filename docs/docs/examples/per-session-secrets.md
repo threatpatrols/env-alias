@@ -39,9 +39,9 @@ Walkthrough:
 operation. The values are exported into the calling shell so later aliases can reuse them; they are also
 inherited by child processes. Run `unset MYPROJECT_API_TOKEN MYPROJECT_TOOL_TOKEN` when finished.
 
-!!! info "The `env:` reference"
+!!! info "The `env:` reference vs `template:`"
 
     `env:` takes the *whole* remainder after the prefix as a single variable name, so
     `value: 'env:MYPROJECT_API_TOKEN'` copies `MYPROJECT_API_TOKEN`. It does **not** concatenate
-    multiple variables (`env:A:B` is invalid). Use an intermediate definition for each value you need
-    to combine.
+    multiple variables (`env:A:B` is invalid). To combine multiple variables into one string, use
+    [`template`](../definition-attributes/template.md) (for example `template: "{A}:{B}"`).

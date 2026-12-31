@@ -39,6 +39,7 @@ executables respectively. Install them and ensure they are on `PATH`.
 ## Remote (`http` / `https`) sources fail
 
 * The URL scheme must be `http://` or `https://`. Other schemes — as well as redirects to disallowed schemes or `https://` → `http://` downgrades — are rejected outright.
+* Pass `--https-only` to reject cleartext `http://` sources, or `--block-private-ips` to reject loopback, private, and link-local (cloud metadata) addresses.
 * Responses are limited to a **10 MB** maximum.
 * The HTTP (GET) timeout is **30 seconds**.
 * A non-UTF-8 body may fail to decode.
@@ -74,8 +75,8 @@ anything on failure.
 
 `--debug` (or `ENVALIAS_DEBUG=true`) writes verbose diagnostics to **stderr**, including source paths, selectors
 and rendered command lines. Known secret values are shown as `<redacted>`, but very short secrets (2 chars or less)
-are not, and an `exec:` line may contain a secret after `env:` substitution. Treat `--debug` output as sensitive —
-see [Security](security.md).
+are not, and an `exec:` command line may embed a literal secret or shell-expanded `$VAR` that was not registered for
+redaction. Treat `--debug` output as sensitive — see [Security](security.md).
 
 ## A structured source says a selector is required
 
@@ -110,9 +111,11 @@ value_to: "<stderr>"   # writes the same content to the terminal, safely
 
 ## An `exec:` command fails with a nonzero exit
 
-`exec` runs the command via the shell with `shell=True`; any nonzero exit code aborts the run and prints the captured
-stdout/stderr (truncated). Use `--debug` to see exactly which command ran. Remember `exec` runs **arbitrary shell
-commands** — only run definition files you trust (see [Security](security.md)).
+String `exec:` commands run via the shell (`shell=True`), while argv-list `exec: ["cmd", ...]` commands run directly
+with `shell=False`. A nonzero exit code aborts the run and prints the captured stdout/stderr (truncated) unless
+`default:` or `optional: true` is set on the definition (policy errors from `--no-exec` always abort). Use `--debug`
+to see exactly which command ran. Remember `exec` runs **arbitrary commands** — only run definition files you trust
+(see [Security](security.md)).
 
 ## Tests need network or external binaries
 

@@ -20,7 +20,9 @@ env-alias:
 
 Walkthrough:
 
-1. `source:` is an HTTP(S) URL, so env-alias performs a `GET` request to fetch it — no curl, no shell.
+1. `source:` is an HTTP(S) URL, so env-alias performs a `GET` request to fetch it (30s timeout, 10 MB max, HTTPS→HTTP downgrades rejected) — no curl, no shell. Repeated references to the same URL in a single run are cached in memory.
 2. `parser: json` deserialises the response.
 3. `selector: ".default_branch"` pulls out a stable scalar value instead of depending on the order of
    a live list.
+
+Pass `--https-only` and/or `--block-private-ips` on the CLI to enforce HTTPS-only fetches and block private/loopback/metadata IP targets.

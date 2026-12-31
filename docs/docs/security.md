@@ -36,8 +36,8 @@ instruct env-alias to execute arbitrary shell commands.
    paths, command lines. Known secret values are replaced with `<redacted>`, and URL userinfo, query
    strings, and fragments are masked automatically before logging or error reporting. However:
    - very short secrets (`len(value) <= 2`) are **not** redacted, and
-   - an `exec:` command line containing a secret substituted via shell syntax or an unregistered
-     `env:` value may be logged before that secret has been registered for redaction.
+   - an `exec:` command line containing a literal secret or shell-expanded `$VAR` may be logged
+     before that secret has been registered for redaction.
    Treat `--debug` output as sensitive — do not paste it into issue trackers or chat.
 
 ## Mitigations

@@ -39,4 +39,6 @@ read, see [ansible_vault_password](ansible-vault-password.md).
 
     Do not put a vault password directly in the definition file. Use `<getpass>`, KeePass, or another
     appropriate source. Treat the resulting shell environment and temporary password-file path as
-    sensitive, and unset the generated variable when the Ansible session is finished.
+    sensitive, and unset the generated variable when the Ansible session is finished. Note that
+    `env-alias --unset` unsets `ANSIBLE_VAULT_PASSWORD_FILE` and logs a reminder that the
+    password-derived helper variable must be unset manually.
