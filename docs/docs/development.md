@@ -30,6 +30,7 @@ make sync       # re-sync dependencies after a change to pyproject.toml / uv.loc
 ## Common tasks
 
 ```shell
+make check        # run full local gate (lint + typecheck + test + docs-build)
 make lint         # ruff lint check (src + tests)
 make format       # ruff format (src + tests)
 make lint-fix     # ruff check --fix + format, apply fixes
@@ -50,7 +51,7 @@ make docs-serve   # serve documentation locally
 Before committing, run the non-mutating checks:
 
 ```shell
-make lint && make typecheck && make test
+make check        # or: make lint && make typecheck && make test && make docs-build
 ```
 
 `make lint-fix` changes files, so use it only when you intend to apply Ruff fixes and formatting.
@@ -83,7 +84,7 @@ The version is single-sourced from `src/env_alias/__init__.py` (`__version__`), 
 
 ## Where things live
 
-* `src/env_alias/main.py` — CLI entry point, mode dispatch (`--generator`, `--run`, `--check`, `--list`), shell targets (`--shell`), and alias-mode output.
+* `src/env_alias/main.py` — CLI entry point, mode dispatch (`--generator`, `--run`, `--unset`, `--check`, `--list`), shell targets (`--shell`), and alias-mode output.
 * `src/env_alias/lib/generator.py` — core resolution loop, export/run/check/list operations (batching, POSIX/Fish quoting, redaction).
 * `src/env_alias/lib/definitions.py` — YAML loading and validation into `EnvAliasDefinition` models.
 * `src/env_alias/lib/source.py` — the data-source strategies (local, remote, exec, stdin, getpass, keepass, ansible-vault, sops).

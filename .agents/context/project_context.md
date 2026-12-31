@@ -14,12 +14,12 @@ working-tree state. This file covers the stack, the *why* behind the design, and
 | Language | Python `>=3.10` | PEP 604 unions available. |
 | Runtime deps | `pyyaml`, `pydantic>=2`, `tomli` (Py 3.10 only) | Deliberately minimal — this is a shell-startup-path tool, so import time matters. `tomli` is installed only on Python 3.10 (3.11+ uses stdlib `tomllib`). Runtime HTTP uses stdlib `urllib.request`. |
 | Build backend | `hatchling` | `src/` layout (`[tool.hatch.build.targets.wheel] packages = ["src/env_alias"]`); version kept in `env_alias.__version__` and read dynamically via `[tool.hatch.version] path`. Publish install uses `uv`/PyPI, not `setuptools`. |
-| Env / deps | `uv` | Isolated environment, never a repo-local `.venv`. See `../rules/environment.md`. |
+| Env / deps | `uv` | Isolated environment, never a repo-local `.venv`. See `../../agents-home/.agents/rules/environment.md`. |
 | Dev dependencies | `[dependency-groups] dev` (PEP 735) | Makefile targets use `--group dev`; the `env-alias[dev]` extra was removed. |
 | Task runner | `make` | `Makefile` wraps every `uv` invocation with the required isolation prefix. |
 | Lint + format | `ruff` 0.16 | Rules `E,W,F,I,B,C4,UP,SIM`; line length 120; double quotes. |
-| Type checker | `basedpyright` 1.39.9 | `typeCheckingMode = "standard"`, `pythonVersion = "3.10"`; 7 `report* = "none"` overrides and 5 `report* = "warning"` (see `pyproject.toml`) — pass is a signal, not a guarantee. |
-| Tests | `pytest` | `pytest-cov` with `--cov-fail-under=80`; markers `network`, `slow`, `requires_keepassxc`, `requires_ansible_vault`. Coverage is measured. |
+| Type checker | `basedpyright` | `typeCheckingMode = "standard"`, `pythonVersion = "3.10"` with strict error checks on `src/env_alias` and `tests` (see `pyproject.toml`). |
+| Tests | `pytest` | `pytest-cov` with `--cov-fail-under=80`; markers `network`, `slow`, `requires_keepassxc`, `requires_ansible_vault`, `requires_sops`. Coverage is measured. |
 | Docs | `zensical` | `docs/` is a **separate uv project** with its own `pyproject.toml` and `uv.lock`, pinned to Python 3.12+. Use the `docs-*` Makefile targets (`docs-build` runs `zensical build --clean --strict`). |
 | CLI surface | stdlib only | Argument parsing uses stdlib `argparse` in `main.py`. |
 
@@ -122,8 +122,9 @@ The tool's entire purpose is moving plaintext secrets, so:
 * `shell=True` is *intentional and documented* for the user-facing `exec:` attribute
   (`docs/docs/security.md`, `docs/docs/definition-attributes/exec.md`). It is **not** acceptable for
   built-in integrations, where arguments derive from selectors and file paths — use argv lists there.
-* Debug logging currently emits secret values and command lines verbatim. Assume `--debug` output is
-  sensitive.
+* Debug logging redacts known secrets (`len(value) > 2`) as `<redacted>` and sanitizes URL
+  userinfo/query/fragment, but very short secrets and unregistered `exec:` values can still appear.
+  Always treat `--debug` output as sensitive.
 
 ### Deterministic `ansible_vault_password_file` naming (DO NOT randomise or auto-delete)
 
@@ -204,8 +205,7 @@ def test_something(capsys, config_file):
 
 Note the leading space in the assertion — see the stdout contract above.
 
-`tests/manual/*.yml` are hand-run example definition files, not pytest fixtures. Use them for the
-manual verification step in `../workflows/post-implementation-verification.md`.
+`tests/manual/*.yml` are hand-run example definition files, not pytest fixtures.
 
 ### Conventions and current shortcomings
 

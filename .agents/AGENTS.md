@@ -26,6 +26,7 @@ Values are sourced from local files, HTTP(S) URLs, shell commands, stdin/getpass
 
 ```shell
 make setup        # create isolated venv + sync dev deps
+make check        # full local quality gate (lint + typecheck + test + docs-build)
 make test         # pytest
 make lint         # ruff check
 make lint-fix     # ruff check --fix + ruff format

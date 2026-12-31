@@ -12,8 +12,8 @@
 * PyPI: [pypi.org/project/env-alias](https://pypi.org/project/env-alias/)
 * GitHub: [github.com/threatpatrols/env-alias](https://github.com/threatpatrols/env-alias)
 
-This project migrated from `github.com/ndejong/env-alias` → `github.com/threatpatrols/env-alias`
-(March 2025) → `github.com/threatpatrols/env-alias`.
+This project is maintained by Threat Patrols Pty Ltd at `github.com/threatpatrols/env-alias`
+(originally `github.com/ndejong/env-alias`).
 
 ## Feedback
 

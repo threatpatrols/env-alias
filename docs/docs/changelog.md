@@ -2,6 +2,15 @@
 
 All notable changes to Env Alias are documented here, generated from `.changelog/*.toml`.
 
+## [0.11.2] - 2026-12-31
+
+### Changed
+- Migrated package metadata, docs, license, and reusable GitHub Actions workflows (`docs.yml`, `publish.yml`, `security.yml`) to Threat Patrols Pty Ltd (`threatpatrols/github-workflows-public` pinned to `v1.0.0` 40-char SHA).
+- Hardened `.github/workflows/project-tests.yml` with top-level `permissions: {}` and `persist-credentials: false`, added `make check` and `--locked` docs sync to `Makefile`, and updated repo-local `.agents/` docs.
+
+### Fixed
+- Audited and aligned documentation and assets: removed legacy footer logo asset/CSS and unused icon, added missing example badge CSS classes (`.f-sops`, `.f-template`, `.f-default`, `.f-optional`), fixed `project.md` migration note, synced `LICENSE`/`license.md` and `CHANGELOG.md`/`changelog.md`, and updated `source.md`, `exec.md`, `security.md`, `development.md`, and `troubleshooting.md`.
+
 ## [0.11.1] - 2026-12-21
 
 ### Fixed

@@ -38,6 +38,10 @@
 .f-valueto      { background-color: #7c8794; }   /* value_to <stderr>  */
 .f-keepass      { background-color: #5b4fa6; }   /* keepass_password   */
 .f-ansible      { background-color: #8e44ad; }   /* ansible_vault_*    */
+.f-sops         { background-color: #00897b; }   /* sops               */
+.f-template     { background-color: #3f51b5; }   /* template           */
+.f-default      { background-color: #546e7a; }   /* default            */
+.f-optional     { background-color: #6d4c41; }   /* optional           */
 
 @keyframes heart-pulse {
   0%, 40%, 80%, 100% { transform: scale(1); }
@@ -50,22 +54,4 @@
 
 .gitlab {
   color: #fc6d26;
-}
-
-.md-copyright__highlight::after {
-  content: "";
-  display: inline-block;
-  background-image: url("../img/psa-intelligence-logo-256w.png");
-  background-size: contain;
-  background-repeat: no-repeat;
-  width: 140px;
-  height: 24px;
-  margin-left: 15px;
-  vertical-align: middle;
-  opacity: 0.9;
-  transition: opacity 0.25s ease;
-}
-
-.md-copyright__highlight:hover::after {
-  opacity: 1.0;
 }

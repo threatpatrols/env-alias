@@ -16,8 +16,9 @@ instruct env-alias to execute arbitrary shell commands.
 
 ### Attack Vectors
 
-1. **Malicious `exec` attribute** — The `exec` attribute runs `subprocess.Popen(cmd, shell=True)`.
-   A malicious definition file can execute any command on your machine.
+1. **Malicious `exec` attribute** — String `exec` values run `subprocess.Popen(cmd, shell=True)`
+   (argv-list `exec` values run with `shell=False`, and `--no-exec` disables `exec` entirely).
+   A malicious definition file can execute arbitrary commands on your machine.
 
 2. **Secrets in environment variables** — Values are available in Env Alias's process while generation
    runs. Normal definitions are then exported into the calling shell and inherited by child processes.

@@ -2,8 +2,7 @@
 
 ```text
 Copyright 2020 Nicholas de Jong
-Copyright 2025 Threat Patrols Pty Ltd
-Copyright 2026 Threat Patrols Pty Ltd
+Copyright 2025-2026 Threat Patrols Pty Ltd
 
 Redistribution and use in source and binary forms, with or without
 modification, are permitted provided that the following conditions are met:

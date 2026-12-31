@@ -2,7 +2,7 @@
 # Enforces isolated Python virtual environments using uv to prevent local .venv leakage.
 
 .PHONY: help \
-	setup sync \
+	setup sync check \
 	test test-verbose test-all coverage \
 	lint format lint-fix typecheck \
 	build smoke-wheel bump-patch bump-minor bump-major clean \
@@ -28,6 +28,7 @@ help:
 	@echo "  make coverage      - Run tests with coverage report (htmlcov/)"
 	@echo ""
 	@echo "Code Quality:"
+	@echo "  make check         - Run full local quality gate (lint + typecheck + test + docs-build)"
 	@echo "  make lint          - Run linting and format checks (ruff)"
 	@echo "  make format        - Format code (ruff)"
 	@echo "  make lint-fix      - Auto-fix linting and formatting issues"
@@ -89,6 +90,9 @@ coverage:
 # =============================================================================
 # Code Quality
 # =============================================================================
+
+# Run full local quality gate
+check: lint typecheck test docs-build
 
 # Run linting and format checks
 lint:
@@ -191,11 +195,11 @@ DOCS_UV := UV_PROJECT_ENVIRONMENT=$(DOCS_VENV) UV_CACHE_DIR=$(DOCS_CACHE) UV_LIN
 
 # Sync documentation dependencies
 docs-sync:
-	cd docs && $(DOCS_UV) sync
+	cd docs && $(DOCS_UV) sync --locked
 
 # Build documentation site
 docs-build:
-	cd docs && $(DOCS_UV) run zensical build --clean --strict
+	cd docs && $(DOCS_UV) sync --locked && $(DOCS_UV) run zensical build --clean --strict
 
 # Serve documentation locally
 docs-serve:

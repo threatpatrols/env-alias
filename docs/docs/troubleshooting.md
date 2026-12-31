@@ -117,5 +117,5 @@ commands** — only run definition files you trust (see [Security](security.md))
 ## Tests need network or external binaries
 
 `make test` excludes tests marked `network` and `slow`. Use `make test-all` to include them. The
-KeePass and Ansible Vault integrations need `keepassxc-cli` and `ansible-vault` on `PATH`; install those
-tools when you need to exercise the integrations locally.
+KeePass, Ansible Vault, and SOPS integrations need `keepassxc-cli`, `ansible-vault`, and `sops` on
+`PATH`; install those tools when you need to exercise the integrations locally.

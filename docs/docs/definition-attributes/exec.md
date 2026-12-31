@@ -9,7 +9,8 @@ command's captured error output on STDERR.
 
 !!! warning "Shell execution — understand the risk"
 
-    The `exec` attribute runs an arbitrary shell command via `subprocess` with `shell=True`. This is
+    String `exec` values run an arbitrary shell command via `subprocess` with `shell=True` (use an
+    argv list for `shell=False`, or `--no-exec` to disallow `exec` entirely). This is
     by design, but a definition file is therefore as powerful as a shell script.
 
     **Threat model:**

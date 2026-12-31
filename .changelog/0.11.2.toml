@@ -1,0 +1,21 @@
+release-date = "2026-12-31"
+
+# env-alias 0.11.2 — Threat Patrols branding, docs audit, and CI hardening
+
+[[entries]]
+id = "e1f4a7b0-5c9d-4e0f-2a3b-4c5d6e7f1121"
+type = "change"
+description = "Migrated package metadata, docs, license, and reusable GitHub Actions workflows (`docs.yml`, `publish.yml`, `security.yml`) to Threat Patrols Pty Ltd (`threatpatrols/github-workflows-public` pinned to `v1.0.0` 40-char SHA)."
+author = "contact@threatpatrols.com"
+
+[[entries]]
+id = "f2a5b8c1-6d0e-4f1a-3b4c-5d6e7f8a1122"
+type = "fix"
+description = "Audited and aligned documentation and assets: removed legacy footer logo asset/CSS and unused icon, added missing example badge CSS classes (`.f-sops`, `.f-template`, `.f-default`, `.f-optional`), fixed `project.md` migration note, synced `LICENSE`/`license.md` and `CHANGELOG.md`/`changelog.md`, and updated `source.md`, `exec.md`, `security.md`, `development.md`, and `troubleshooting.md`."
+author = "contact@threatpatrols.com"
+
+[[entries]]
+id = "a3b6c9d2-7e1f-4a2b-4c5d-6e7f8a9b1123"
+type = "change"
+description = "Hardened `.github/workflows/project-tests.yml` with top-level `permissions: {}` and `persist-credentials: false`, added `make check` and `--locked` docs sync to `Makefile`, and updated repo-local `.agents/` docs."
+author = "contact@threatpatrols.com"
