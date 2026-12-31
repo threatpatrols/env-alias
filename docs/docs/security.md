@@ -69,5 +69,5 @@ instruct env-alias to execute arbitrary shell commands.
 ## Reporting Security Issues
 
 Do not report vulnerabilities in a public issue. Email
-[ndejong@psaintelligence.com](mailto:ndejong@psaintelligence.com) with `security: env-alias` in the subject
+[contact@threatpatrols.com](mailto:contact@threatpatrols.com) with `security: env-alias` in the subject
 and enough detail to reproduce the problem safely.

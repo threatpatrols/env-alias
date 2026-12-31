@@ -10,7 +10,7 @@ updates:
     cooldown:
       default-days: 14
       exclude:
-        - "psaintelligence/*"
+        - "threatpatrols/*"
     groups:
       github-actions:
         patterns:

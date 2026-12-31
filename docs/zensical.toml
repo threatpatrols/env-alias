@@ -1,11 +1,11 @@
 [project]
-site_name = "PSA Intelligence Env Alias"
-site_url = "https://psaintelligence.github.io/env-alias/"
-site_author = "PSA Intelligence Pte Ltd"
+site_name = "Threat Patrols Env Alias"
+site_url = "https://threatpatrols.github.io/env-alias/"
+site_author = "Threat Patrols Pty Ltd"
 site_description = "Env Alias is an environment variable swiss-army-knife that enables loading complex collections of environment variables from a variety of sources only when you require them, thus reducing risks in working with sensitive environment values."
-repo_url = "https://github.com/psaintelligence/env-alias"
-repo_name = "psaintelligence/env-alias"
-copyright = "Copyright &copy; 2021 - 2026 PSA Intelligence Pte Ltd"
+repo_url = "https://github.com/threatpatrols/env-alias"
+repo_name = "threatpatrols/env-alias"
+copyright = "Copyright &copy; 2021 - 2026 Threat Patrols Pty Ltd"
 docs_dir = "docs"
 extra_css = ["assets/css/extra.css"]
 extra_javascript = ["assets/js/extra.js"]
@@ -58,8 +58,7 @@ nav = [
     ] },
   ] },
   { "PyPI" = "https://pypi.org/project/env-alias/" },
-  { "GitHub" = "https://github.com/psaintelligence" },
-  { "PSA Intelligence" = "https://www.psaintelligence.com" },
+  { "GitHub" = "https://github.com/threatpatrols" },
 ]
 
 [project.theme]
@@ -85,7 +84,7 @@ primary = "orange"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/github"
-link = "https://github.com/psaintelligence/env-alias"
+link = "https://github.com/threatpatrols/env-alias"
 
 [[project.extra.social]]
 icon = "fontawesome/brands/python"
@@ -93,7 +92,7 @@ link = "https://pypi.org/project/env-alias/"
 
 [[project.extra.social]]
 icon = "octicons/browser-16"
-link = "https://www.psaintelligence.com"
+link = "https://github.com/threatpatrols"
 
 [project.markdown_extensions]
 abbr = {}

@@ -77,7 +77,7 @@ Fetch a JSON value from an HTTP(S) endpoint.
 ```yaml
 env-alias:
   EXAMPLE:
-    source: "https://api.github.com/repos/psaintelligence/env-alias"
+    source: "https://api.github.com/repos/threatpatrols/env-alias"
     selector: "default_branch"
 ```
 

@@ -13,7 +13,7 @@ permissions: {}
 
 jobs:
   security:
-    uses: psaintelligence/github-workflows-public/.github/workflows/security-python.yml@d7eb5e4656e00aab25d691b7aa3e2148ba8c4b0b # v1.3.0
+    uses: threatpatrols/github-workflows-public/.github/workflows/security-python.yml@9a95152003a6778a0e4806f40463ab87a639f3c3 # v1.0.0
     permissions:
       actions: read
       contents: read

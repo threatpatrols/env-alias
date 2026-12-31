@@ -21,7 +21,7 @@ description = "Powerful helper utility to create shell alias commands to easily 
 readme = "README.md"
 requires-python = ">=3.10"
 license = "BSD-2-Clause"
-authors = [{name = "Nicholas de Jong", email = "ndejong@psaintelligence.com"}]
+authors = [{name = "Nicholas de Jong", email = "contact@threatpatrols.com"}]
 keywords = ["env-alias", "shell", "env", "alias", "bash"]
 classifiers = [
     "Topic :: Security",
@@ -46,10 +46,10 @@ dependencies = [
 env-alias = "env_alias.main:entrypoint"
 
 [project.urls]
-Homepage = "https://github.com/psaintelligence/env-alias"
-Repository = "https://github.com/psaintelligence/env-alias.git"
-Documentation = "https://psaintelligence.github.io/env-alias/"
-"Bug Tracker" = "https://github.com/psaintelligence/env-alias/issues"
+Homepage = "https://github.com/threatpatrols/env-alias"
+Repository = "https://github.com/threatpatrols/env-alias.git"
+Documentation = "https://threatpatrols.github.io/env-alias/"
+"Bug Tracker" = "https://github.com/threatpatrols/env-alias/issues"
 
 [dependency-groups]
 dev = [

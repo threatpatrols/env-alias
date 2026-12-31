@@ -371,7 +371,7 @@ def usage_help(exit_code: int | None = None) -> None:
     print("  env-alias --unset [--shell bash|zsh|fish] <definitions.[yml|yaml]>...", file=sys.stderr)
     print("  env-alias --check [--no-exec] [--https-only] <definitions.[yml|yaml]>...", file=sys.stderr)
     print("  env-alias --list <definitions.[yml|yaml]>...", file=sys.stderr)
-    print("Docs: https://psaintelligence.github.io/env-alias/", file=sys.stderr)
+    print("Docs: https://threatpatrols.github.io/env-alias/", file=sys.stderr)
     print(file=sys.stderr)
     if exit_code is not None:
         sys.exit(exit_code)

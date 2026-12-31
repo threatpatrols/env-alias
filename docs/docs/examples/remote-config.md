@@ -13,7 +13,7 @@ shell, no scripts, no temporary files.
 env-alias:
 
   REPOSITORY_DEFAULT_BRANCH:
-    source: "https://api.github.com/repos/psaintelligence/env-alias"
+    source: "https://api.github.com/repos/threatpatrols/env-alias"
     parser: "json"
     selector: ".default_branch"
 ```

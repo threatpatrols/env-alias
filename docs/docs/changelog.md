@@ -19,7 +19,7 @@ All notable changes to Env Alias are documented here, generated from `.changelog
 - Made `update_env_replacement_attributes()` immutable via `model_copy(update=...)` and scoped secret redaction per `EnvAliasGenerator` instance with `contextvars` for thread-safe library embedding.
 
 ### Changed
-- Removed heavy `hatch` dev dependency (shrinking `uv.lock` from 68 to 22 packages) with a stdlib `Makefile` bump helper, removed all 7 `basedpyright` `report* = "none"` overrides, added `.github/workflows/security.yml` (OSV-Scanner, CodeQL, OSSF Scorecard) and macOS CI job, added root `CHANGELOG.md` and `docs/docs/changelog.md`, added `Copyright 2026 PSA Intelligence Pte Ltd` to `LICENSE`, and added comprehensive tests.
+- Removed heavy `hatch` dev dependency (shrinking `uv.lock` from 68 to 22 packages) with a stdlib `Makefile` bump helper, removed all 7 `basedpyright` `report* = "none"` overrides, added `.github/workflows/security.yml` (OSV-Scanner, CodeQL, OSSF Scorecard) and macOS CI job, added root `CHANGELOG.md` and `docs/docs/changelog.md`, added `Copyright 2026 Threat Patrols Pty Ltd` to `LICENSE`, and added comprehensive tests.
 
 ## [0.10.4] - 2026-12-21
 
